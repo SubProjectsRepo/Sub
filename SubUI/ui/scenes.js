@@ -4,21 +4,22 @@ let currentPage = 0;
 let previousPage = 0;
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Podíváme se, co je v URL za hashem (např. z "#/settings" získáme "settings")
-    // Pokud tam nic není, hashSlug bude prázdný text ""
     const hashSlug = window.location.hash.replace("#/", "");
-    
-    let page = "page1"; // Výchozí stránka
-
+    let page = "page1"; // DEFAULT PAGE
     // Pokud v URL něco bylo, zkusíme najít stránku s tímto data-url
     if (hashSlug) {
         const matchedPage = document.querySelector(`.hrefPage[data-url="${hashSlug}"]`);
-        
         // Pokud jsme takovou stránku našli, vezmeme její ID (např. "page2")
         if (matchedPage) {
             page = matchedPage.id;
         }
     }
+
+    requestAnimationFrame(() => {
+        document.body.style.display = "none";
+        document.body.offsetHeight;
+        document.body.style.display = "";
+    });
 
     showPage(page);
     topbarLayout();
