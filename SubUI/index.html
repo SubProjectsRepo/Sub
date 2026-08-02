@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="keywords" content="ui, game, online, html5, free">
+    <title>SubUI Example</title>
+
+    <!-- SubUI cdn -->
+    <link rel="stylesheet" href="ui/ui.css">
+    <link rel="stylesheet" href="ui/static.css">
+
+    <!-- my style -->
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/x-icon" href="img/icon.ico">
+    <link rel="apple-touch-icon" href="img/ios icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+
+</head>
+<body ontouchstart="">
+    <div class="topbar">
+        <div class="topbarMain">
+            <div class="topbarSide">
+                <button class="backButton">Back</button>
+            </div>
+
+            <h1></h1>
+
+            <div class="topbarSide">
+                <button onclick="showPage('page4')">Sourcecode</button>
+            </div>
+        </div>
+
+        <div class="topbarStats">
+            <div class="statItem">
+                <span>💰</span> 1 500
+            </div>
+            <div class="statItem">
+                <span>💎</span> 25
+            </div>
+            <div class="statItem">
+                <span>⚡</span> 10/10
+            </div>
+        </div>
+    </div>
+
+    <div id="page1" class="hrefPage" data-topbar="Menu" data-bottombar="show" data-url="menu">
+        <div class="content" data-columns="2">
+
+            <div class="widget">
+                <h2>Hi!</h2>
+                <div class="divWidth" id="typeExample">
+                    <input type="text" placeholder="Type something..." class="fullWidth">
+                    <button style="width: 20%;">Sen dsdsdsd dsdd</button>
+                </div>
+            </div>
+
+            <div class="divWidth">
+                <button class="fullWidth">button</button> 
+                <button class="fullWidth disabled">Disabled button</button>
+            </div>
+
+            <div class="divWidth">
+                <button class="fullWidth">button</button> 
+                <button class="fullWidth disabled">Disabled button</button>
+                <button class="fullWidth disabled">Second button</button>
+            </div>
+            
+            <div class="widget">
+                <div id="sound" class="checkbox">Enable sound</div>
+                <div id="sound1" class="checkbox">Enable sound</div>
+                <div id="music" class="switch">Music</div>
+            </div>
+
+            <div id="quality" class="widget radio">
+                <div data-value="low">Low</div>
+                <div data-value="medium">Medium</div>
+                <div data-value="high">High</div>
+            </div>
+
+            <div id="difficulty" class="dropdown">
+                <div data-value="easy">Easy</div>
+                <div data-value="normal">Normal</div>
+                <div data-value="hard">Hard</div>
+            </div>
+
+            <div class="widget">
+                <div id="difficulty1" class="dropdown" data-rows="3" data-default="Select">
+                    <div data-value="easy">Easy</div>
+                    <div data-value="normal">Normal</div>
+                    <div data-value="hard">Hard</div>
+                    <div data-value="easy1">Easy1</div>
+                    <div data-value="normal1">Normal1</div>
+                    <div data-value="hard1">Hard1</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="page2" class="hrefPage" data-bottombar="show" data-topbar="Shop" data-url="shop">
+        <div class="content" data-columns="3">
+            <div class="widget tr divImg" style="background-image: url('img/wood.png');">
+                <h2>Watero</h2>
+                <p>Water is nice to have.</p>
+                <div class="image" style="height: 200px;">
+                    <img src="img/monster.png">
+                </div>
+                <button>40💎</button>
+            </div>
+
+            <div class="spinner"></div>
+
+            <div class="widget tr divImg" style="background-image: url('img/wood.png');">
+                <h2>Watero</h2>
+                <p>Water is nice to have.</p>
+                <div class="image" style="height: 200px;">
+                    <img src="img/monster.png">
+                </div>
+                <button>40💎</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page3" class="hrefPage" data-bottombar="show" data-topbar="Download" data-url="none">
+        <div class="content" data-columns="2">
+            <p>
+                Coming soon!
+            </p>
+        </div>
+    </div>
+
+    <div id="page4" class="hrefPage" data-bottombar="show" data-topbar="Sourcecode" data-url="src">
+        <div class="content" data-columns="2">
+            <p>
+                Coming soon!
+            </p>
+        </div>
+    </div>
+
+    <div class="bottombar">
+        <button onclick="showPage('page1')">Menu</button>
+        <button onclick="showPage('page2')">Shop</button>
+        <button onclick="showPage('page3')" class="playButton">Play</button>
+    </div>
+
+    <script src="ui/scenes.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,459 @@
+/* SubUI CSS - UI Design*/
+
+:root {
+    --SubUI-bg: #d1a65d;
+    --SubUI-primary: #45330b;
+    --SubUI-primary-shadow: #2e2204;
+    --SubUI-secondary: #9d710a;
+    --SubUI-secondary-shadow: #694b05;
+    --SubUI-text: aliceblue;
+    --SubUI-text-secondary: black;
+    --SubUI-radius: 18px;
+    --SubUI-bars: rgba(109, 85, 44, 0.7);
+    --SubUI-bars-outline: 0.5px solid rgba(0, 0, 0, 0.3);
+}
+
+/* Tvůj hlavní selektor zůstává stejný, jen přidáme vlastnosti proti zasekávání na mobilu */
+button, input, .widget, .statItem {
+    padding: 10px 10px;
+    border-radius: var(--SubUI-radius);
+    appearance: none;
+    font-size: 16px;
+    background: var(--SubUI-primary);
+    color: var(--SubUI-text);
+    border: none;
+    box-shadow: 0 4px 0 var(--SubUI-primary-shadow); 
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    
+    touch-action: manipulation;        /* Zrychlí kliknutí na mobilu (odstraní 300ms prodlevu) */
+    -webkit-touch-callout: none;      /* Zakáže kontextové menu při dlouhém podržení */
+    user-select: none;                /* Zakáže označování textu uvnitř tlačítka */
+    -webkit-user-select: none;
+}
+
+button, input {
+    display: inline-block;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease; 
+}
+
+@media (hover: hover) {
+    button:hover {
+        filter: brightness(1.1);
+    }
+}
+
+button:active {
+    box-shadow: 0 0 0 #282828 !important;
+    transform: translateY(4px) !important;
+}
+
+/* tr je jakoze to je transparentni a ma to blur akorat ted mi prijde ze to nefunguje no :( */
+.tr {
+    background-color: rgb(69, 51, 11, 0.7);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(3px);
+    box-shadow: 0 4px 0 rgb(46, 34, 4, 0.7); 
+    width: 100%;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 2px;
+    padding-bottom: 0;
+    cursor: pointer;
+}
+
+.checkbox .checkboxBox {
+    width: 22px;
+    height: 22px;
+
+    border-radius: 6px;
+
+    background: var(--SubUI-secondary);
+    transition: .15s ease;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Checked state */
+.checkbox.checked .checkboxBox {
+    background: var(--SubUI-primary);
+    border: var(--SubUI-secondary) solid 2px;
+}
+
+.checkbox.checked div::after {
+    content: "✓";
+    color: var(--SubUI-text);
+    font-weight: bold;
+}
+
+/* switch */
+.switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 2px;
+    cursor: pointer;
+}
+
+.switch .switchTrack {
+    position: relative;
+
+    width: 42px;
+    height: 24px;
+
+    border-radius: 999px;
+
+    background: var(--SubUI-secondary);
+    border: var(--SubUI-secondary-shadow) solid 2px;
+    transition: .15s ease;
+
+    flex-shrink: 0;
+}
+
+.switch .switchTrack::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0.9px;
+    left: 1px;
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+    box-shadow: 0px 1px 4px rgb(0, 0, 0, 0.5);
+    background: var(--SubUI-text);
+
+    transition: .15s ease;
+}
+
+.switch.checked .switchTrack {
+    background: #0ce900;
+}
+
+.switch.checked .switchTrack::after {
+    left: 19px;
+}
+
+/* radio buttons */
+.radio > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 2px;
+    cursor: pointer;
+}
+
+.radio > div > div {
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+    background: var(--SubUI-secondary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: .15s ease;
+}
+
+.radio > div.checked > div {
+    background: var(--SubUI-primary);
+        border: var(--SubUI-secondary) solid 2px;
+}
+
+.radio > div.checked > div::after {
+    content: "";
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+    background: var(--SubUI-text);
+}
+
+/* spinner */
+.spinner {
+    width: 35px;
+    height: 35px;
+    border: 4px solid var(--SubUI-secondary);
+    border-top-color: var(--SubUI-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    /* OPRAVA VYCENTROVÁNÍ PRO VŠECHNY PROHLÍŽEČE */
+    display: block;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.disabled {
+    filter: brightness(0.7);
+    cursor: not-allowed;
+}
+
+button.disabled:active {
+    filter: brightness(0.7);
+    box-shadow: 0 4px 0 #282828 !important;
+    transform: none !important;
+}
+
+.disabled:hover {
+    filter: brightness(0.7);
+}
+
+input:hover {
+    filter: brightness(1.1);
+}
+
+input:focus {
+    outline: none;
+}
+
+h1 {
+    color: aliceblue;
+    font-size: 36px;
+    margin: 0;
+}
+
+h2 {
+    margin: 0;
+}
+
+.widget {
+    width: 100%;
+    display: flex;
+    gap: 8px; /* mezera mezi tlačítky */
+    padding: 0px;
+    padding-bottom: 10px;
+    padding-top: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+    flex-direction: column;
+    height: fit-content;
+    text-align: center;
+}
+
+.widget .widget {
+    max-width: 100%;
+    background-color: var(--SubUI-secondary);
+    box-shadow: 0 4px 0 var(--SubUI-secondary-shadow);
+}
+
+/* Automatically resize any image inside a widget so it never overflows */
+.widget img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: calc(var(--SubUI-radius) - 4px);
+}
+
+.widget button {
+    background-color: var(--SubUI-secondary);
+    box-shadow: 0 4px 0 var(--SubUI-secondary-shadow);
+    margin: 0;
+    color: #000000;
+    width: 100%;
+    font-weight: bold;
+}
+
+.widget input {
+    background-color: var(--SubUI-secondary);
+    box-shadow: 0 4px 0 var(--SubUI-secondary-shadow);
+    margin: 0;
+    color: var(--SubUI-text-secondary);
+    width: 100%;
+    font-weight: bold;
+}
+
+.widget p {
+    color: var(--SubUI-text);
+}
+
+.widget input::placeholder {
+    color: var(--SubUI-text-secondary);
+    opacity: 0.6;
+}
+
+p {
+    color: var(--SubUI-text-secondary);
+    margin: 0;
+}
+
+h2 {
+    color: var(--SubUI-text);
+    margin: 0;
+}
+
+.divImg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.image {
+    display: flex;
+    align-items: center;    /* Vycentruje obrázek vertikálně, pokud je kontejner vyšší */
+    justify-content: center; /* Vycentruje obrázek horizontálně, pokud je kontejner širší */
+    overflow: hidden;
+    border-radius: 16px;
+    transition: filter 0.2s ease, background-color 0.2s ease;
+    
+    /* Kontejneru bys měl ideálně nastavit nějakou šířku/výšku, 
+       nebo ho nechat roztáhnout podle gridu, ale sám o sobě nic neořezává */
+}
+
+.image img {
+    max-width: 100%;    /* Obrázek nikdy nepřeleze šířku kontejneru */
+    max-height: 100%;   /* Obrázek nikdy nepřeleze výšku kontejneru */
+    width: auto;        /* Zachová správný poměr stran, neroztáhne ho do šířky */
+    height: auto;       /* Zachová správný poměr stran, neroztáhne ho do výšky */
+    
+    object-fit: contain; /* Pro jistotu jako pojistka, aby se obraz za žádnou cenu neořízl */
+    display: block;
+    padding: 0;
+    margin: 0;
+}
+
+.widget .image {
+    background-color: var(--SubUI-primary);
+    box-shadow: 0 4px 0 var(--SubUI-primary-shadow);
+}
+
+.divWidth {
+    width: 100%;
+    display: flex;
+    justify-content: space-around; 
+    align-items: stretch; /* ZMĚNA: roztáhne všechny potomky na stejnou výšku */
+    gap: 6px;
+}
+
+.divWidth > * {
+    flex: 1;           /* Volitelné: dají se jim i stejné šířky */
+    height: auto;      /* Umožní stretch vyrovnání */
+}
+
+/* dropdown */
+.dropdown {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+}
+
+.dropdownValue {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--SubUI-radius);
+    background: var(--SubUI-secondary);
+    color: var(--SubUI-text-secondary);
+    border: 2px solid var(--SubUI-secondary-shadow);
+    text-align: center;
+    margin-bottom: -4px;
+    transition: 
+        transform .15s ease,
+        filter .15s ease;
+}
+
+.dropdownValue:active {
+    transform: scale(.97);
+}
+
+/* menu */
+.dropdown.up .dropdownMenu {
+    top: auto;
+    bottom: calc(100% + 8px);
+
+    transform:
+        translateY(8px)
+        scale(.96);
+}
+
+.dropdown.up.open .dropdownMenu {
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+.dropdownMenu {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+    border-radius: var(--SubUI-radius);
+    background: var(--SubUI-bars);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: var(--SubUI-secondary-shadow) solid 2px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px) scale(.96);
+    transition: opacity .2s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+    z-index: 99999;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dropdown.open .dropdownMenu {
+    opacity: 1;
+    pointer-events: auto;
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+.dropdownOption {
+    width: 100%;
+    padding: 3px;
+    border-radius: var(--SubUI-radius);
+    background: var(--SubUI-primary);
+    color: var(--SubUI-text);
+    border: var(--SubUI-primary-shadow) solid 2px;
+    text-align: center;
+    transition:
+        transform .1s ease,
+        filter .15s ease;
+}
+
+.dropdownOption:hover {
+    filter: brightness(1.1);
+}
+
+.dropdownOption:active {
+    transform: scale(.97);
+}
