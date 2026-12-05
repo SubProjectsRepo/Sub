@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#101722">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sub Motion">
+    <meta name="description" content="3D koule ovládaná pohybem iPhonu pomocí akcelerometru.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <title>Sub Engine – Motion Boxing</title>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="mobile.js"></script>
+</head>
+<body>
+    <main id="engine" aria-label="3D scene">
+        <div id="ENGINE-ui" hidden>
+            <div>FPS: <span id="ENGINE-fps">0</span></div>
+            <div>Position: <span id="ENGINE-pos">0, 0, 0</span></div>
+            <div>Chunks Active: <span id="ENGINE-chunks">0</span></div>
+            <div>Target: <span id="ENGINE-target">none</span></div>
+        </div>
+    </main>
+
+    <section class="control-panel" aria-label="Accelerometer controls">
+        <div class="topline">
+            <div>
+                <div class="eyebrow">SUB ENGINE</div>
+                <h1>Motion Boxing</h1>
+            </div>
+            <div id="motionStatus" class="status-pill" role="status">Senzory vypnuté</div>
+        </div>
+
+        <p class="description">Pohybuj iPhonem v prostoru a sleduj, jak se koule pohybuje stejným směrem. Naklánění se nepoužívá.</p>
+
+        <div class="button-row">
+            <button id="startButton" class="primary-button" type="button">Povolit akcelerometr</button>
+            <button id="resetButton" class="secondary-button" type="button">Reset koule</button>
+        </div>
+
+        <div class="readings">
+            <div class="reading">
+                <span>Zrychlení X</span>
+                <strong id="accelerationXValue">—</strong>
+            </div>
+            <div class="reading">
+                <span>Zrychlení Z</span>
+                <strong id="accelerationZValue">—</strong>
+            </div>
+            <div class="reading">
+                <span>Poloha X</span>
+                <strong id="xValue">0.00</strong>
+            </div>
+            <div class="reading">
+                <span>Poloha Z</span>
+                <strong id="zValue">0.00</strong>
+            </div>
+        </div>
+        <p class="hint" id="hintText">Nejdřív povol akcelerometr. Drž iPhone displejem k sobě a pohybuj s ním v prostoru.</p>
+    </section>
+</body>
+</html>
