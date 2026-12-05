@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#101722">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sub Motion">
+    <meta name="description" content="Testovací 3D koule ovládaná nakláněním iPhonu.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <title>Sub Engine – Motion</title>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="mobile.js"></script>
+</head>
+<body>
+    <main id="engine" aria-label="3D scéna">
+        <div id="ENGINE-ui" hidden>
+            <div>FPS: <span id="ENGINE-fps">0</span></div>
+            <div>Position: <span id="ENGINE-pos">0, 0, 0</span></div>
+            <div>Chunks Active: <span id="ENGINE-chunks">0</span></div>
+            <div>Target: <span id="ENGINE-target">none</span></div>
+        </div>
+    </main>
+
+    <section class="control-panel" aria-label="Ovládání pohybem">
+        <div class="topline">
+            <div>
+                <div class="eyebrow">SUB ENGINE</div>
+                <h1>Motion test</h1>
+            </div>
+            <div id="motionStatus" class="status-pill" role="status">Senzory vypnuté</div>
+        </div>
+
+        <p class="description">Nakláněj iPhone a sleduj, jak se 3D koule pohybuje po ploše.</p>
+
+        <div class="button-row">
+            <button id="startButton" class="primary-button" type="button">Povolit pohyb</button>
+            <button id="calibrateButton" class="secondary-button" type="button" disabled>Kalibrovat střed</button>
+        </div>
+
+        <div class="readings">
+            <div class="reading">
+                <span>Náklon do stran</span>
+                <strong id="gammaValue">—</strong>
+            </div>
+            <div class="reading">
+                <span>Náklon dopředu</span>
+                <strong id="betaValue">—</strong>
+            </div>
+            <div class="reading">
+                <span>Poloha X</span>
+                <strong id="xValue">0.00</strong>
+            </div>
+            <div class="reading">
+                <span>Poloha Z</span>
+                <strong id="zValue">0.00</strong>
+            </div>
+        </div>
+        <p class="hint" id="hintText">Nejdřív povol senzory. Potom drž telefon v pohodlné výchozí poloze a klepni na Kalibrovat střed.</p>
+    </section>
+</body>
+</html>
